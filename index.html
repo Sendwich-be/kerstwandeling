@@ -28,12 +28,12 @@ h1{font:400 clamp(52px,12vw,88px)/1.05 "Great Vibes",cursive;color:var(--perk);t
 /* slot */
 #slot{margin-top:28px;text-align:center}
 #slot p{margin:0 0 16px}
-.rij{display:flex;justify-content:center;gap:clamp(5px,1.6vw,10px);flex-wrap:nowrap}
-.vak,.tegel{width:clamp(38px,11vw,62px);height:clamp(46px,13vw,72px);border-radius:8px;flex:none}
+.rij{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(3px,1vw,8px);max-width:600px;margin-inline:auto}
+.vak,.tegel{width:100%;aspect-ratio:5/6;height:auto;border-radius:clamp(4px,1vw,8px)}
 .vak{border:2px dashed #a8844a;background:#00000010;display:grid;place-items:center}
 .vak.over{border-color:var(--rood);background:#9e1b1b18}
-#bak{margin-top:18px;min-height:clamp(54px,15vw,80px);padding:6px;border-radius:10px;background:#5a3d1a18}
-.tegel{display:grid;place-items:center;background:linear-gradient(#fff8e6,#e9cf8f);border:1px solid #b08a45;box-shadow:0 3px 0 #8d6a2c,0 5px 10px #0004;font:700 clamp(22px,6vw,34px) "Libre Baskerville",serif;color:var(--groen);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#bak{margin-top:18px;padding:6px;border-radius:10px;background:#5a3d1a18}
+.tegel{display:grid;place-items:center;background:linear-gradient(#fff8e6,#e9cf8f);border:1px solid #b08a45;box-shadow:0 3px 0 #8d6a2c,0 5px 10px #0004;font:700 clamp(15px,4.4vw,28px) "Libre Baskerville",serif;color:var(--groen);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .tegel.sleep{position:fixed;z-index:10;cursor:grabbing;transform:scale(1.08);box-shadow:0 10px 20px #0006;pointer-events:none}
 .tegel:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-offset:2px}
 .schud{animation:schud .45s}
@@ -74,6 +74,7 @@ tr.totaal .n{color:var(--goud);font-size:24px}
 footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
 [hidden]{display:none!important}
 @media(max-width:600px){
+  #slot{padding:16px 10px}
   .stops{grid-template-columns:1fr}
   form{grid-template-columns:minmax(0,1fr) 110px}
   form button{grid-column:1/-1}
@@ -180,7 +181,7 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
 {
 const SUPABASE_URL = "https://pwouphfnjhklthnktjxq.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3b3VwaGZuamhrbHRobmt0anhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1ODc5NTksImV4cCI6MjEwNTE2Mzk1OX0.2Fnd_sG_fO_a30Vn8qywb5td9yGAOBgvs9aqrIGabcM";
-const LETTERS = "ADEJRST"; // enkel de letters; het woord wordt aan de serverkant gecontroleerd
+const LETTERS = "ADEEIJRRSST"; // enkel de letters; het woord wordt aan de serverkant gecontroleerd
 let woord = "";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
