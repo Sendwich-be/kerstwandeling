@@ -79,7 +79,7 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
   td.n,th.n{width:auto}
   tr.totaal td{font-size:15px}
   tr.totaal .n{font-size:19px}
-  .pdfknop span{display:none}
+  .pdfknop span,.lang{display:none}
   .pdfknop{padding:0 10px}
   td.k button{padding:0 7px;font-size:11px;letter-spacing:-.02em}
   .stops{grid-template-columns:1fr}
@@ -163,7 +163,7 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
       <div id="lijstblok">
         <table>
           <thead>
-            <tr class="totaal"><td>Totaal ingeschreven</td><td class="n" id="totaal">…</td><td class="k"><button type="button" id="pdf" class="pdfknop" aria-label="Download de lijst als PDF" title="Download de lijst als PDF"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></button></td></tr>
+            <tr class="totaal"><td>Totaal<span class="lang"> ingeschreven</span></td><td class="n" id="totaal">…</td><td class="k"><button type="button" id="pdf" class="pdfknop" aria-label="Download de lijst als PDF" title="Download de lijst als PDF"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></button></td></tr>
             <tr><th>Naam</th><th class="n">Aantal</th><th class="k"><span hidden>Actie</span></th></tr>
           </thead>
           <tbody id="lijst"><tr><td colspan="3" class="muted">Lijst wordt geladen…</td></tr></tbody>
