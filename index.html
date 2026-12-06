@@ -18,7 +18,6 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:radial-gradient(ellipse at 50% -10%,#24563a 0,var(--groen) 55%,#091d13 100%) fixed;color:var(--perk);font:16px/1.55 "Libre Baskerville",Georgia,serif;min-height:100vh;overflow-x:clip}
-.lampjes{height:18px;background:radial-gradient(circle,#ffd77a 0 3px,transparent 4px) 0 50%/34px 18px repeat-x;filter:drop-shadow(0 0 4px #ffcf66);opacity:.9}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 48px}
 h1{font:400 clamp(52px,12vw,88px)/1.05 "Great Vibes",cursive;color:var(--perk);text-align:center;margin:6px 0 0;text-shadow:0 2px 0 #00000055}
 .datum{display:block;width:fit-content;margin:8px auto 0;background:linear-gradient(var(--perk),var(--perk2));color:var(--groen);font-weight:700;font-size:clamp(18px,4.4vw,26px);padding:8px 22px;border-radius:6px;box-shadow:0 4px 14px #0007;text-align:center}
@@ -81,10 +80,34 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
   th,td{padding:9px 4px}
 }
 @media(prefers-reduced-motion:reduce){.schud{animation:none}}
+/* kerstsfeer */
+.sneeuw{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 90px,#ffffffcc,transparent),radial-gradient(3px 3px at 80px 160px,#ffffffaa,transparent),radial-gradient(2px 2px at 190px 210px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 250px,#ffffffbb,transparent);background-size:220px 280px;animation:sneeuw 22s linear infinite;opacity:.55}
+.sneeuw.b{background-size:330px 400px;animation-duration:34s;opacity:.35;filter:blur(1px)}
+@keyframes sneeuw{to{background-position:60px 280px,40px 280px,-30px 280px,20px 280px,10px 280px}}
+.sneeuw.b{animation-name:sneeuwb}@keyframes sneeuwb{to{background-position:-50px 400px,30px 400px,-20px 400px,40px 400px,-10px 400px}}
+.wrap,.slinger{position:relative;z-index:1}
+.slinger{display:block;width:100%;height:46px}
+.slinger circle{animation:fonkel 2.4s ease-in-out infinite}
+.slinger circle:nth-child(3n){animation-delay:.8s}.slinger circle:nth-child(3n+1){animation-delay:1.6s}
+@keyframes fonkel{50%{opacity:.35}}
+.hulst{position:absolute;width:64px;height:44px;pointer-events:none}
+.perk{position:relative}
+.perk .hulst.l{left:-12px;top:-16px}.perk .hulst.r{right:-12px;top:-16px;transform:scaleX(-1)}
+.datum{position:relative}
+.foto{margin:24px 0 0;border-radius:10px;overflow:hidden;border:3px solid var(--goud);box-shadow:0 0 0 6px #0f2e1f,0 0 0 7px #d9a94477,0 14px 34px #000a;position:relative}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:1100/284;object-fit:cover}
+.foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 8px;background:linear-gradient(transparent,#000b);color:#fff4dc;font:italic 14px "Libre Baskerville",serif;text-align:center}
+.grond{position:relative;z-index:1;display:block;width:100%;height:60px;margin-top:-20px}
+@media(prefers-reduced-motion:reduce){.sneeuw,.slinger circle{animation:none}}
+
 </style>
 </head>
 <body>
-<div class="lampjes"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hulst" viewBox="0 0 64 44"><path d="M30 26C22 14 10 12 2 16c5 2 6 6 4 9 4-1 7 1 8 5 2-3 6-4 9-2 0-3 3-3 7-2z" fill="#1f6b3a" stroke="#0d3b1f" stroke-width="1.2"/><path d="M32 24c4-12 16-18 26-16-4 3-4 7-1 10-4 0-6 3-6 7-3-2-7-2-9 1-1-3-5-3-10-2z" fill="#2a8048" stroke="#0d3b1f" stroke-width="1.2"/><circle cx="30" cy="28" r="5" fill="#c41e1e"/><circle cx="37" cy="31" r="4.5" fill="#a81515"/><circle cx="28" cy="35" r="4.2" fill="#d42a2a"/><circle cx="28.5" cy="26.5" r="1.4" fill="#fff9" /><circle cx="35.8" cy="29.6" r="1.2" fill="#fff9"/></symbol>
+</defs></svg>
+<div class="sneeuw"></div><div class="sneeuw b"></div>
+<svg class="slinger" viewBox="0 0 1020 46" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="gloed" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M0 8 Q10 14 20 10 Q41 30 62 10 Q83 6 104 10 Q125 30 146 10 Q167 6 188 10 Q209 30 230 10 Q251 6 272 10 Q293 30 314 10 Q335 6 356 10 Q377 30 398 10 Q419 6 440 10 Q461 30 482 10 Q503 6 524 10 Q545 30 566 10 Q587 6 608 10 Q629 30 650 10 Q671 6 692 10 Q713 30 734 10 Q755 6 776 10 Q797 30 818 10 Q839 6 860 10 Q881 30 902 10 Q923 6 944 10 Q965 30 986 10 Q1007 6 1028 10" fill="none" stroke="#0a1f14" stroke-width="2"/><circle cx="20" cy="18.0" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="62" cy="25.0" r="5" fill="#ff5a4e" filter="url(#gloed)"/><circle cx="104" cy="30.1" r="5" fill="#7fe08a" filter="url(#gloed)"/><circle cx="146" cy="32.0" r="5" fill="#6fc3ff" filter="url(#gloed)"/><circle cx="188" cy="30.1" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="230" cy="25.0" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="272" cy="18.0" r="5" fill="#ff5a4e" filter="url(#gloed)"/><circle cx="314" cy="25.0" r="5" fill="#7fe08a" filter="url(#gloed)"/><circle cx="356" cy="30.1" r="5" fill="#6fc3ff" filter="url(#gloed)"/><circle cx="398" cy="32.0" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="440" cy="30.1" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="482" cy="25.0" r="5" fill="#ff5a4e" filter="url(#gloed)"/><circle cx="524" cy="18.0" r="5" fill="#7fe08a" filter="url(#gloed)"/><circle cx="566" cy="25.0" r="5" fill="#6fc3ff" filter="url(#gloed)"/><circle cx="608" cy="30.1" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="650" cy="32.0" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="692" cy="30.1" r="5" fill="#ff5a4e" filter="url(#gloed)"/><circle cx="734" cy="25.0" r="5" fill="#7fe08a" filter="url(#gloed)"/><circle cx="776" cy="18.0" r="5" fill="#6fc3ff" filter="url(#gloed)"/><circle cx="818" cy="25.0" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="860" cy="30.1" r="5" fill="#ffd56b" filter="url(#gloed)"/><circle cx="902" cy="32.0" r="5" fill="#ff5a4e" filter="url(#gloed)"/><circle cx="944" cy="30.1" r="5" fill="#7fe08a" filter="url(#gloed)"/><circle cx="986" cy="25.0" r="5" fill="#6fc3ff" filter="url(#gloed)"/></svg>
 <div class="wrap">
   <span class="lint">Uitnodiging</span>
   <h1>Kerstwandeling</h1>
@@ -92,6 +115,7 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
 
   <!-- LETTERSLOT -->
   <section id="slot" class="perk" aria-labelledby="slottitel">
+    <svg class="hulst l" viewBox="0 0 64 44" aria-hidden="true"><use href="#hulst"/></svg><svg class="hulst r" viewBox="0 0 64 44" aria-hidden="true"><use href="#hulst"/></svg>
     <h2 id="slottitel">Even het wachtwoord, beste wandelaar</h2>
     <p>Sleep de letters naar de juiste plaats en vorm de naam van ons vertrekpunt.</p>
     <div class="rij" id="vakken"></div>
@@ -102,6 +126,7 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
 
   <!-- INSCHRIJVING -->
   <main id="site" hidden>
+    <figure class="foto"><img src="foto.jpg" alt="Groepsfoto van de wandelaars voor Dasjter" width="1100" height="284" loading="lazy"><figcaption>Samen op stap op 19 december</figcaption></figure>
     <div class="stops">
       <div class="stop perk"><b>Onthaal 18u30<br>bij Dirk en Inge</b><span>Anjelierenlaan 24, met een heerlijk aperitief</span></div>
       <div class="stop perk"><b>Tussenstop<br>bij Bruno en Carina</b><span>Waar een culinaire verwennerij wacht</span></div>
@@ -110,6 +135,7 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
     <p class="start">De wandeling start <strong>exact om 19u15</strong>. Stapschoenen aangeraden.<br>Graag inschrijven vóór <strong>woensdagavond 9 december</strong>.</p>
 
     <section class="perk" aria-labelledby="formtitel">
+      <svg class="hulst l" viewBox="0 0 64 44" aria-hidden="true"><use href="#hulst"/></svg><svg class="hulst r" viewBox="0 0 64 44" aria-hidden="true"><use href="#hulst"/></svg>
       <h2 id="formtitel">Wie komt er, en met hoeveel?</h2>
       <form id="form" novalidate>
         <div><label for="naam">Naam of gezin</label><input id="naam" name="naam" maxlength="80" autocomplete="name" placeholder="bv. Familie Peeters" required></div>
@@ -131,6 +157,7 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
     <footer>Tot zaterdag 19 december!</footer>
   </main>
 </div>
+<svg class="grond" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 8 300 40 450 24 S750 6 900 26 S1100 40 1200 20 V60 H0Z" fill="#eef4f7"/><path d="M0 42 C200 30 400 52 600 40 S1000 30 1200 44 V60 H0Z" fill="#dfe9ee"/></svg>
 
 <script>
 {
