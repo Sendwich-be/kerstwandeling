@@ -101,6 +101,8 @@ footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
 body{display:flex;flex-direction:column}.wrap{width:100%}
 @media(prefers-reduced-motion:reduce){.sneeuw,.slinger circle{animation:none}}
 
+.pdfknop{display:inline-flex;align-items:center;gap:6px;background:var(--goud);color:var(--groen);box-shadow:0 3px 0 #9c7426;min-height:40px;padding:0 12px;font-size:13px}
+.pdfknop:active{box-shadow:0 1px 0 #9c7426}
 @media(max-width:600px){.foto>img{aspect-ratio:5/2;object-position:50% 50%}}
 </style>
 </head>
@@ -149,7 +151,7 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
       <div id="lijstblok">
         <table>
           <thead>
-            <tr class="totaal"><td>Totaal ingeschreven</td><td class="n" id="totaal">…</td><td class="k"></td></tr>
+            <tr class="totaal"><td>Totaal ingeschreven</td><td class="n" id="totaal">…</td><td class="k"><button type="button" id="pdf" class="pdfknop" aria-label="Download de lijst als PDF" title="Download de lijst als PDF"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>PDF</span></button></td></tr>
             <tr><th>Naam</th><th class="n">Aantal</th><th class="k"><span hidden>Actie</span></th></tr>
           </thead>
           <tbody id="lijst"><tr><td colspan="3" class="muted">Lijst wordt geladen…</td></tr></tbody>
@@ -306,6 +308,71 @@ $("form").addEventListener("submit", async e => {
     m.className = "melding ok"; m.textContent = `Bedankt ${naam}, je staat op de lijst met ${n}!`;
     $("form").reset(); $("aantal").value = 2; await laad();
   } catch (err) { m.className = "melding fout"; m.textContent = err.message; }
+  k.disabled = false;
+});
+
+/* ---------- PDF ---------- */
+let jspdfLaden = null;
+function laadJsPDF(){
+  if (window.jspdf) return Promise.resolve();
+  return jspdfLaden ||= new Promise((ok, nok) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    sc.onload = ok; sc.onerror = () => { jspdfLaden = null; nok(new Error("PDF-module kon niet laden")); };
+    document.head.append(sc);
+  });
+}
+$("pdf").addEventListener("click", async e => {
+  const k = e.currentTarget, m = $("formmelding");
+  k.disabled = true;
+  try {
+    await laadJsPDF(); await laad();
+    const { jsPDF } = window.jspdf;
+    const d = new jsPDF({unit: "mm", format: "a4"});
+    const W = 210, L = 20, R = W - 20, GROEN = [15, 46, 31], ROOD = [158, 27, 27], GOUD = [217, 169, 68];
+    const nu = new Date(), pad = n => String(n).padStart(2, "0");
+    const stand = `${pad(nu.getDate())}/${pad(nu.getMonth() + 1)}/${nu.getFullYear()} om ${pad(nu.getHours())}u${pad(nu.getMinutes())}`;
+    const lijst = rijen.filter(r => r.aantal > 0);
+    const tot = lijst.reduce((s, r) => s + r.aantal, 0);
+    const kop = () => {
+      d.setFillColor(...GROEN); d.rect(0, 0, W, 34, "F");
+      d.setFillColor(...GOUD); d.rect(0, 34, W, 1.2, "F");
+      d.setTextColor(244, 230, 196); d.setFont("times", "bolditalic"); d.setFontSize(24); d.text("Kerstwandeling", L, 17);
+      d.setFont("helvetica", "normal"); d.setFontSize(11); d.text("Zaterdag 19 december 2026  ·  onthaal 18u30, start 19u15", L, 26);
+    };
+    kop();
+    d.setTextColor(...ROOD); d.setFont("helvetica", "bold"); d.setFontSize(15); d.text("Deelnemerslijst", L, 50);
+    d.setTextColor(90, 70, 40); d.setFont("helvetica", "normal"); d.setFontSize(9.5); d.text("Stand op " + stand, R, 50, {align: "right"});
+    d.setFillColor(...GROEN); d.roundedRect(L, 56, R - L, 13, 2, 2, "F");
+    d.setTextColor(244, 230, 196); d.setFont("helvetica", "bold"); d.setFontSize(12);
+    d.text(`Totaal: ${tot} ${tot === 1 ? "persoon" : "personen"}`, L + 5, 64.5);
+    d.setFont("helvetica", "normal"); d.setFontSize(10);
+    d.text(`${lijst.length} ${lijst.length === 1 ? "inschrijving" : "inschrijvingen"}`, R - 5, 64.5, {align: "right"});
+    let y = 80;
+    const hoofding = () => {
+      d.setTextColor(110, 90, 55); d.setFont("helvetica", "bold"); d.setFontSize(9);
+      d.text("NR", L + 2, y); d.text("NAAM", L + 14, y); d.text("AANTAL", R - 2, y, {align: "right"});
+      d.setDrawColor(...GOUD); d.setLineWidth(.5); d.line(L, y + 2.5, R, y + 2.5); y += 9;
+    };
+    hoofding();
+    d.setFontSize(11);
+    lijst.forEach((r, i) => {
+      if (y > 270) { d.addPage(); kop(); y = 50; hoofding(); d.setFontSize(11); }
+      if (i % 2 === 0) { d.setFillColor(248, 241, 224); d.rect(L, y - 5.2, R - L, 8, "F"); }
+      d.setTextColor(120, 100, 70); d.setFont("helvetica", "normal"); d.text(String(i + 1), L + 2, y);
+      d.setTextColor(30, 25, 15); d.text(d.splitTextToSize(r.naam, R - L - 40)[0], L + 14, y);
+      d.setFont("helvetica", "bold"); d.text(String(r.aantal), R - 2, y, {align: "right"});
+      y += 8;
+    });
+    if (!lijst.length) { d.setTextColor(120, 100, 70); d.setFont("helvetica", "italic"); d.text("Nog niemand ingeschreven.", L + 2, y); }
+    const n = d.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      d.setPage(i); d.setFont("helvetica", "normal"); d.setFontSize(8.5); d.setTextColor(140, 120, 90);
+      d.text("Onthaal bij Dirk en Inge, Anjelierenlaan 24  ·  tussenstop bij Bruno en Carina  ·  eindstop bij Bart en Ellen", L, 287);
+      d.text(`${i}/${n}`, R, 287, {align: "right"});
+    }
+    d.save(`kerstwandeling-deelnemers-${nu.getFullYear()}${pad(nu.getMonth() + 1)}${pad(nu.getDate())}.pdf`);
+  } catch (err) { m.className = "melding fout"; m.textContent = err.message || "De PDF kon niet gemaakt worden."; }
   k.disabled = false;
 });
 
