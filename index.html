@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kerstwandeling 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warme uitnodiging onder vrienden, feestelijk maar verzorgd
+   IDEA: de affiche zelf: perkamenten rollen op een donkergroene kerstnacht
+   PICTURE: het letterslot als houten speelbord, daarna het inschrijfformulier op perkament
+   COLOUR and TYPE: dennengroen, perkament, kerstrood, goud; Great Vibes + Libre Baskerville
+   LAYOUT: één kolom, max 760px, banden tot de rand */
+:root{--groen:#0f2e1f;--groen2:#173f2b;--perk:#f4e6c4;--perk2:#e8d3a3;--rood:#9e1b1b;--rood2:#7d1313;--goud:#d9a944;--inkt:#2b1d0e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% -10%,#24563a 0,var(--groen) 55%,#091d13 100%) fixed;color:var(--perk);font:16px/1.55 "Libre Baskerville",Georgia,serif;min-height:100vh;overflow-x:clip}
+.lampjes{height:18px;background:radial-gradient(circle,#ffd77a 0 3px,transparent 4px) 0 50%/34px 18px repeat-x;filter:drop-shadow(0 0 4px #ffcf66);opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,14px) 48px}
+h1{font:400 clamp(52px,12vw,88px)/1.05 "Great Vibes",cursive;color:var(--perk);text-align:center;margin:6px 0 0;text-shadow:0 2px 0 #00000055}
+.datum{display:block;width:fit-content;margin:8px auto 0;background:linear-gradient(var(--perk),var(--perk2));color:var(--groen);font-weight:700;font-size:clamp(18px,4.4vw,26px);padding:8px 22px;border-radius:6px;box-shadow:0 4px 14px #0007;text-align:center}
+.lint{display:block;width:fit-content;margin:0 auto -6px;background:var(--rood);color:#fff4dc;font:italic 18px "Libre Baskerville",serif;padding:4px 26px;border-radius:4px;box-shadow:0 3px 0 var(--rood2)}
+.perk{background:linear-gradient(170deg,var(--perk),var(--perk2));color:var(--inkt);border-radius:10px;box-shadow:0 10px 30px #0008,inset 0 0 0 1px #b8955a;padding:clamp(18px,4vw,30px)}
+.perk h2{font:700 22px/1.2 "Libre Baskerville",serif;color:var(--rood);margin:0 0 12px}
+.muted{color:#6b5430;font-size:14px}
+/* slot */
+#slot{margin-top:28px;text-align:center}
+#slot p{margin:0 0 16px}
+.rij{display:flex;justify-content:center;gap:clamp(5px,1.6vw,10px);flex-wrap:nowrap}
+.vak,.tegel{width:clamp(38px,11vw,62px);height:clamp(46px,13vw,72px);border-radius:8px;flex:none}
+.vak{border:2px dashed #a8844a;background:#00000010;display:grid;place-items:center}
+.vak.over{border-color:var(--rood);background:#9e1b1b18}
+#bak{margin-top:18px;min-height:clamp(54px,15vw,80px);padding:6px;border-radius:10px;background:#5a3d1a18}
+.tegel{display:grid;place-items:center;background:linear-gradient(#fff8e6,#e9cf8f);border:1px solid #b08a45;box-shadow:0 3px 0 #8d6a2c,0 5px 10px #0004;font:700 clamp(22px,6vw,34px) "Libre Baskerville",serif;color:var(--groen);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.tegel.sleep{position:fixed;z-index:10;cursor:grabbing;transform:scale(1.08);box-shadow:0 10px 20px #0006;pointer-events:none}
+.tegel:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--goud);outline-offset:2px}
+.schud{animation:schud .45s}
+@keyframes schud{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.goed .vak .tegel{background:linear-gradient(#e7f5d9,#a9d38a);transition:background .4s}
+/* programma */
+.stops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
+.stop{padding:14px 12px;text-align:center}
+.stop b{display:block;color:var(--rood);font-size:16px;line-height:1.3}
+.stop span{display:block;font-style:italic;font-size:14px;margin-top:6px}
+.start{text-align:center;border:1px solid var(--goud);border-radius:8px;padding:10px;margin-bottom:26px}
+.start strong{color:var(--goud)}
+/* formulier */
+form{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;align-items:end}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+input{width:100%;font:16px "Libre Baskerville",serif;padding:10px 12px;min-height:46px;border:1px solid #a8844a;border-radius:6px;background:#fffaf0;color:var(--inkt)}
+button{font:700 15px "Libre Baskerville",serif;min-height:46px;padding:0 18px;border:0;border-radius:6px;background:var(--rood);color:#fff4dc;cursor:pointer;box-shadow:0 3px 0 var(--rood2)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--rood2)}
+button.licht{background:transparent;color:var(--rood);box-shadow:inset 0 0 0 1.5px var(--rood)}
+button:disabled{opacity:.55;cursor:wait}
+.melding{min-height:22px;margin:10px 0 0;font-size:14px}
+.melding.fout{color:var(--rood)}.melding.ok{color:#2d6a2f}
+/* lijst */
+#lijstblok{margin-top:22px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid #c9ab72;text-align:left;vertical-align:middle}
+th{font-size:13px;color:#6b5430;font-weight:400}
+td.n,th.n{text-align:right;white-space:nowrap;width:90px}
+td.k{width:1%;white-space:nowrap;text-align:right}
+td.k button{min-height:40px;padding:0 12px;font-size:13px}
+tr.totaal td{background:var(--groen);color:var(--perk);font-weight:700;border:0;font-size:18px}
+tr.totaal td:first-child{border-radius:6px 0 0 6px}tr.totaal td:last-child{border-radius:0 6px 6px 0}
+tr.totaal .n{color:var(--goud);font-size:24px}
+.edit{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.edit input{width:74px;min-height:40px;padding:6px}
+.edit button{min-height:40px}
+.nul td:not(.k){color:#8b7650;text-decoration:line-through}
+footer{text-align:center;margin-top:26px;font-size:14px;color:#d8c69c}
+[hidden]{display:none!important}
+@media(max-width:600px){
+  .stops{grid-template-columns:1fr}
+  form{grid-template-columns:minmax(0,1fr) 110px}
+  form button{grid-column:1/-1}
+  th,td{padding:9px 4px}
+}
+@media(prefers-reduced-motion:reduce){.schud{animation:none}}
+</style>
+</head>
+<body>
+<div class="lampjes"></div>
+<div class="wrap">
+  <span class="lint">Uitnodiging</span>
+  <h1>Kerstwandeling</h1>
+  <span class="datum">Zaterdag 19 december 2026</span>
+
+  <!-- LETTERSLOT -->
+  <section id="slot" class="perk" aria-labelledby="slottitel">
+    <h2 id="slottitel">Even het wachtwoord, beste wandelaar</h2>
+    <p>Sleep de letters naar de juiste plaats en vorm de naam van ons vertrekpunt.</p>
+    <div class="rij" id="vakken"></div>
+    <div class="rij" id="bak" aria-label="Letters"></div>
+    <p class="melding" id="slotmelding" role="status"></p>
+    <p class="muted">Op je gsm kan je een letter ook gewoon aantikken: ze springt naar het eerste vrije vakje. Tik een geplaatste letter aan om ze terug te nemen.</p>
+  </section>
+
+  <!-- INSCHRIJVING -->
+  <main id="site" hidden>
+    <div class="stops">
+      <div class="stop perk"><b>Onthaal 18u30<br>bij Dirk en Inge</b><span>Anjelierenlaan 24, met een heerlijk aperitief</span></div>
+      <div class="stop perk"><b>Tussenstop<br>bij Bruno en Carina</b><span>Waar een culinaire verwennerij wacht</span></div>
+      <div class="stop perk"><b>Eindstop<br>bij Bart en Ellen</b><span>Dessert en pousse-café</span></div>
+    </div>
+    <p class="start">De wandeling start <strong>exact om 19u15</strong>. Stapschoenen aangeraden.<br>Graag inschrijven vóór <strong>woensdagavond 9 december</strong>.</p>
+
+    <section class="perk" aria-labelledby="formtitel">
+      <h2 id="formtitel">Wie komt er, en met hoeveel?</h2>
+      <form id="form" novalidate>
+        <div><label for="naam">Naam of gezin</label><input id="naam" name="naam" maxlength="80" autocomplete="name" placeholder="bv. Familie Peeters" required></div>
+        <div><label for="aantal">Aantal personen</label><input id="aantal" name="aantal" type="number" inputmode="numeric" min="1" max="30" value="2" required></div>
+        <button id="verstuur" type="submit">Schrijf in</button>
+      </form>
+      <p class="melding" id="formmelding" role="status"></p>
+
+      <div id="lijstblok">
+        <table>
+          <thead>
+            <tr class="totaal"><td>Totaal ingeschreven</td><td class="n" id="totaal">…</td><td class="k"></td></tr>
+            <tr><th>Naam</th><th class="n">Aantal</th><th class="k"><span hidden>Actie</span></th></tr>
+          </thead>
+          <tbody id="lijst"><tr><td colspan="3" class="muted">Lijst wordt geladen…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Tot zaterdag 19 december!</footer>
+  </main>
+</div>
+
+<script>
+{
+const SUPABASE_URL = "https://pwouphfnjhklthnktjxq.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3b3VwaGZuamhrbHRobmt0anhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk1ODc5NTksImV4cCI6MjEwNTE2Mzk1OX0.2Fnd_sG_fO_a30Vn8qywb5td9yGAOBgvs9aqrIGabcM";
+const LETTERS = "ADEJRST"; // enkel de letters; het woord wordt aan de serverkant gecontroleerd
+let woord = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const H = {apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json"};
+
+/* ---------- letterslot ---------- */
+const vakken = $("vakken"), bak = $("bak");
+function schud(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+for (let i = 0; i < LETTERS.length; i++) { const v = document.createElement("div"); v.className = "vak"; v.dataset.i = i; vakken.append(v); }
+schud(LETTERS.split("")).forEach((l, i) => {
+  const t = document.createElement("div");
+  t.className = "tegel"; t.textContent = l; t.tabIndex = 0; t.id = "t" + i;
+  t.setAttribute("role", "button"); t.setAttribute("aria-label", "Letter " + l);
+  bak.append(t);
+});
+const vrijVak = () => [...vakken.children].find(v => !v.firstChild);
+function zet(t, doel){
+  if (doel.classList.contains("vak") && doel.firstChild && doel.firstChild !== t) {
+    const ander = doel.firstChild; const van = t.parentElement;
+    (van.classList.contains("vak") ? van : bak).append(ander);
+  }
+  doel.append(t); controleer();
+}
+function tik(t){ if (t.parentElement === bak) { const v = vrijVak(); if (v) zet(t, v); } else zet(t, bak); }
+function controleer(){
+  const vol = [...vakken.children].every(v => v.firstChild);
+  const m = $("slotmelding"); m.className = "melding";
+  if (!vol) { m.textContent = ""; return; }
+  const w = [...vakken.children].map(v => v.textContent).join("");
+  m.textContent = "Even nakijken…";
+  probeer(w).then(ok => {
+    if (ok) {
+      vakken.classList.add("goed"); m.className = "melding ok"; m.textContent = "Juist! Welkom.";
+      try { sessionStorage.setItem("kw-woord", w); } catch (e) {}
+      setTimeout(open, 700);
+    } else {
+      m.className = "melding fout"; m.textContent = "Nog niet juist. Wissel een paar letters om.";
+      vakken.classList.remove("schud"); void vakken.offsetWidth; vakken.classList.add("schud");
+    }
+  }).catch(() => { m.className = "melding fout"; m.textContent = "Geen verbinding. Probeer zo dadelijk opnieuw."; });
+}
+async function probeer(w){
+  try { rijen = await api("rpc/kw_lijst", {method: "POST", body: JSON.stringify({p_woord: w})}); woord = w; return true; }
+  catch (e) { if (e.status === 401 || e.status === 403 || e.code === "28000") return false; throw e; }
+}
+let sleep = null;
+document.addEventListener("pointerdown", e => {
+  const t = e.target.closest(".tegel"); if (!t || vakken.classList.contains("goed")) return;
+  e.preventDefault();
+  const r = t.getBoundingClientRect();
+  sleep = {t, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height, actief: false, over: null};
+});
+document.addEventListener("pointermove", e => {
+  if (!sleep) return;
+  const s = sleep;
+  if (!s.actief) {
+    if (Math.hypot(e.clientX - s.x0, e.clientY - s.y0) < 6) return;
+    s.actief = true; s.ph = document.createElement("div"); s.ph.className = "tegel"; s.ph.style.visibility = "hidden";
+    s.t.replaceWith(s.ph); document.body.append(s.t);
+    s.t.classList.add("sleep"); s.t.style.width = s.w + "px"; s.t.style.height = s.h + "px";
+  }
+  s.t.style.left = (e.clientX - s.dx) + "px"; s.t.style.top = (e.clientY - s.dy) + "px";
+  const onder = document.elementFromPoint(e.clientX, e.clientY);
+  const doel = onder && (onder.closest(".vak") || onder.closest("#bak"));
+  if (s.over && s.over !== doel) s.over.classList.remove("over");
+  if (doel) doel.classList.add("over"); s.over = doel;
+});
+function stop(e){
+  if (!sleep) return;
+  const s = sleep; sleep = null;
+  if (!s.actief) { tik(s.t); return; }
+  s.t.classList.remove("sleep"); s.t.style.cssText = "";
+  if (s.over) s.over.classList.remove("over");
+  const terug = s.ph.parentElement;
+  s.ph.replaceWith(s.t);
+  if (s.over && s.over !== terug) zet(s.t, s.over); else if (s.over && s.over.classList.contains("vak")) controleer();
+}
+document.addEventListener("pointerup", stop);
+document.addEventListener("pointercancel", stop);
+bak.addEventListener("keydown", e => { const t = e.target.closest(".tegel"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tik(t); } });
+vakken.addEventListener("keydown", e => { const t = e.target.closest(".tegel"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tik(t); } });
+
+/* ---------- inschrijvingen ---------- */
+let rijen = [], bewerk = null;
+async function api(pad, opts = {}){
+  const r = await fetch(SUPABASE_URL + "/rest/v1/" + pad, {...opts, headers: H});
+  const d = await r.json().catch(() => null);
+  if (!r.ok) { const f = new Error((d && d.message) || "Er liep iets mis (" + r.status + ")"); f.status = r.status; f.code = d && d.code; throw f; }
+  return d;
+}
+async function laad(){
+  try { rijen = await api("rpc/kw_lijst", {method: "POST", body: JSON.stringify({p_woord: woord})}); toon(); }
+  catch (e) { $("lijst").innerHTML = '<tr><td colspan="3" class="melding fout">Lijst kon niet geladen worden. Probeer later opnieuw.</td></tr>'; }
+}
+function toon(){
+  const tot = rijen.reduce((s, r) => s + r.aantal, 0);
+  const gezinnen = rijen.filter(r => r.aantal > 0).length;
+  $("totaal").textContent = tot + (tot === 1 ? " persoon" : " personen");
+  $("totaal").title = gezinnen + " inschrijvingen";
+  if (!rijen.length) { $("lijst").innerHTML = '<tr><td colspan="3" class="muted">Nog niemand ingeschreven. Wees de eerste!</td></tr>'; return; }
+  $("lijst").innerHTML = rijen.map(r => r.id === bewerk
+    ? `<tr><td>${esc(r.naam)}</td><td class="k" colspan="2"><div class="edit">
+         <input type="number" min="0" max="30" inputmode="numeric" id="nieuw" value="${r.aantal}" aria-label="Nieuw aantal voor ${esc(r.naam)}">
+         <button data-bewaar="${r.id}">Bewaar</button><button class="licht" data-annuleer>Annuleer</button></div></td></tr>`
+    : `<tr class="${r.aantal === 0 ? "nul" : ""}"><td>${esc(r.naam)}</td><td class="n">${r.aantal}</td>
+         <td class="k"><button class="licht" data-corr="${r.id}">CORRIGEER</button></td></tr>`).join("");
+  if (bewerk !== null) { const i = $("nieuw"); i.focus(); i.select(); }
+}
+$("lijst").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.corr) { bewerk = +b.dataset.corr; toon(); }
+  else if ("annuleer" in b.dataset) { bewerk = null; toon(); }
+  else if (b.dataset.bewaar) bewaar(+b.dataset.bewaar, b);
+});
+$("lijst").addEventListener("keydown", e => {
+  if (e.target.id !== "nieuw") return;
+  if (e.key === "Enter") { e.preventDefault(); bewaar(bewerk, document.querySelector("[data-bewaar]")); }
+  if (e.key === "Escape") { bewerk = null; toon(); }
+});
+async function bewaar(id, knop){
+  const n = parseInt($("nieuw").value, 10), m = $("formmelding");
+  if (!(n >= 0 && n <= 30)) { m.className = "melding fout"; m.textContent = "Geef een aantal tussen 0 en 30 (0 = toch niet)."; return; }
+  knop.disabled = true;
+  try {
+    const r = await api("rpc/kw_corrigeer", {method: "POST", body: JSON.stringify({p_woord: woord, p_id: id, p_aantal: n})});
+    m.className = "melding ok"; m.textContent = `Aangepast: ${r.naam} komt nu met ${r.aantal}.`;
+    bewerk = null; await laad();
+  } catch (err) { m.className = "melding fout"; m.textContent = err.message; knop.disabled = false; }
+}
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const naam = $("naam").value.trim(), n = parseInt($("aantal").value, 10), m = $("formmelding"), k = $("verstuur");
+  if (!naam) { m.className = "melding fout"; m.textContent = "Vul je naam in."; $("naam").focus(); return; }
+  if (!(n >= 1 && n <= 30)) { m.className = "melding fout"; m.textContent = "Geef een aantal tussen 1 en 30."; $("aantal").focus(); return; }
+  k.disabled = true; m.className = "melding"; m.textContent = "Even geduld…";
+  try {
+    await api("rpc/kw_schrijf_in", {method: "POST", body: JSON.stringify({p_woord: woord, p_naam: naam, p_aantal: n})});
+    m.className = "melding ok"; m.textContent = `Bedankt ${naam}, je staat op de lijst met ${n}!`;
+    $("form").reset(); $("aantal").value = 2; await laad();
+  } catch (err) { m.className = "melding fout"; m.textContent = err.message; }
+  k.disabled = false;
+});
+
+function open(){
+  $("slot").hidden = true; $("site").hidden = false; toon();
+  setInterval(() => { if (bewerk === null && !document.hidden) laad(); }, 30000);
+}
+let bewaard = ""; try { bewaard = sessionStorage.getItem("kw-woord") || ""; } catch (e) {}
+if (bewaard) probeer(bewaard).then(ok => ok && open()).catch(() => {});
+}
+</script>
+</body>
+</html>
