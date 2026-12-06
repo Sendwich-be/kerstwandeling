@@ -103,6 +103,10 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
 
 .pdfknop{display:inline-flex;align-items:center;gap:6px;background:var(--goud);color:var(--groen);box-shadow:0 3px 0 #9c7426;min-height:40px;padding:0 12px;font-size:13px}
 .pdfknop:active{box-shadow:0 1px 0 #9c7426}
+.modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#061209cc}
+.modal .perk{max-width:460px;width:100%}
+.modal p{margin:0 0 12px}
+.modal .knoppen{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
 @media(max-width:600px){.foto>img{aspect-ratio:5/2;object-position:50% 50%}}
 </style>
 </head>
@@ -160,6 +164,15 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
     </section>
     <footer>Tot zaterdag 19 december!</footer>
   </main>
+</div>
+<div class="modal" id="ipmodal" role="dialog" aria-modal="true" aria-labelledby="iptitel" hidden>
+  <div class="perk">
+    <h2 id="iptitel">Even bevestigen</h2>
+    <p>We stellen vast dat deze correctie <strong>niet gebeurt vanaf hetzelfde IP-adres</strong> als de oorspronkelijke inschrijving. Dit wordt bijgehouden ter controle.</p>
+    <p>Corrigeer enkel je <strong>eigen</strong> inschrijving.</p>
+    <p class="muted" id="ipdetail"></p>
+    <div class="knoppen"><button type="button" class="licht" id="ipnee">Annuleer</button><button type="button" id="ipja">Ja, dit is mijn inschrijving</button></div>
+  </div>
 </div>
 <svg class="grond" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 8 300 40 450 24 S750 6 900 26 S1100 40 1200 20 V60 H0Z" fill="#eef4f7"/><path d="M0 42 C200 30 400 52 600 40 S1000 30 1200 44 V60 H0Z" fill="#dfe9ee"/></svg>
 
@@ -292,10 +305,28 @@ async function bewaar(id, knop){
   if (!(n >= 0 && n <= 30)) { m.className = "melding fout"; m.textContent = "Geef een aantal tussen 0 en 30 (0 = toch niet)."; return; }
   knop.disabled = true;
   try {
-    const r = await api("rpc/kw_corrigeer", {method: "POST", body: JSON.stringify({p_woord: woord, p_id: id, p_aantal: n})});
+    let r;
+    try { r = await api("rpc/kw_corrigeer", {method: "POST", body: JSON.stringify({p_woord: woord, p_id: id, p_aantal: n})}); }
+    catch (err) {
+      if (err.code !== "KW409") throw err;
+      const rij = rijen.find(x => x.id === id);
+      if (!(await vraagBevestiging(rij ? rij.naam : "", n))) { m.className = "melding"; m.textContent = "Correctie geannuleerd."; knop.disabled = false; return; }
+      r = await api("rpc/kw_corrigeer_bevestigd", {method: "POST", body: JSON.stringify({p_woord: woord, p_id: id, p_aantal: n})});
+    }
     m.className = "melding ok"; m.textContent = `Aangepast: ${r.naam} komt nu met ${r.aantal}.`;
     bewerk = null; await laad();
   } catch (err) { m.className = "melding fout"; m.textContent = err.message; knop.disabled = false; }
+}
+function vraagBevestiging(naam, n){
+  const md = $("ipmodal"), vorige = document.activeElement;
+  $("ipdetail").textContent = naam ? `Inschrijving: ${naam}, nieuw aantal: ${n}.` : "";
+  md.hidden = false; $("ipnee").focus();
+  return new Promise(ok => {
+    const klaar = v => { md.hidden = true; $("ipja").onclick = $("ipnee").onclick = md.onkeydown = null; if (vorige) vorige.focus(); ok(v); };
+    $("ipja").onclick = () => klaar(true);
+    $("ipnee").onclick = () => klaar(false);
+    md.onkeydown = e => { if (e.key === "Escape") klaar(false); };
+  });
 }
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
