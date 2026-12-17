@@ -147,7 +147,7 @@ body{display:flex;flex-direction:column}.wrap{width:100%}
   <main id="site" hidden>
     <figure class="foto"><img src="foto.jpg" alt="Groepsfoto van de wandelaars voor Dasjter" width="1100" height="284" loading="lazy"><figcaption>Samen op stap op 19 december</figcaption></figure>
     <div class="stops">
-      <div class="stop perk"><b>Onthaal 18u30<br>bij Dirk en Inge</b><span>Anjelierenlaan 24, met een heerlijk aperitief</span></div>
+      <div class="stop perk"><b>Onthaal 18u30<br>bij Peter en Kunegonde</b><span>Terlindenweg 126, met een heerlijk aperitief</span></div>
       <div class="stop perk"><b>Tussenstop<br>bij Bruno en Carina</b><span>Waar een culinaire verwennerij wacht</span></div>
       <div class="stop perk"><b>Eindstop<br>bij Bart en Ellen</b><span>Dessert en pousse-café</span></div>
     </div>
@@ -410,7 +410,7 @@ $("pdf").addEventListener("click", async e => {
     const n = d.getNumberOfPages();
     for (let i = 1; i <= n; i++) {
       d.setPage(i); d.setFont("helvetica", "normal"); d.setFontSize(8.5); d.setTextColor(140, 120, 90);
-      d.text("Onthaal bij Dirk en Inge, Anjelierenlaan 24  ·  tussenstop bij Bruno en Carina  ·  eindstop bij Bart en Ellen", L, 287);
+      d.text("Onthaal bij Peter en Kunegonde, Terlindenweg 126  ·  tussenstop bij Bruno en Carina  ·  eindstop bij Bart en Ellen", L, 287);
       d.text(`${i}/${n}`, R, 287, {align: "right"});
     }
     d.save(`kerstwandeling-deelnemers-${nu.getFullYear()}${pad(nu.getMonth() + 1)}${pad(nu.getDate())}.pdf`);
